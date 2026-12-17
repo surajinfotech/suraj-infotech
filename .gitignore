@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+private_uploads/
+quarantine_uploads/
+backups/
+*.enc.json
+*.tmp
+*.bak
+*.log
+.DS_Store

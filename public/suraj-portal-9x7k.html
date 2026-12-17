@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login &amp; Dashboard — Suraj Infotech</title>
+  <link rel="stylesheet" href="css/style.css?v=7" />
+  <style>
+    body { background: #e0e5ec; }
+    .admin-wrap { padding: 36px 0 60px; min-height: calc(100vh - 80px); }
+    .neo-stage { display: flex; justify-content: center; align-items: center; padding: 16px 0; }
+    .login-circle {
+      width: min(410px, 94vw);
+      min-height: min(410px, 94vw);
+      border-radius: 50%;
+      background: #e0e5ec;
+      box-shadow: 16px 16px 32px #b8c2d1, -16px -16px 32px #ffffff;
+      padding: 38px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: floatIn 0.6s ease-out;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .signin-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #1e293b;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .neo-form { width: 100%; max-width: 280px; }
+    .pass-wrap { position: relative; margin-bottom: 13px; }
+    .neo-input {
+      width: 100%;
+      padding: 12px 40px 12px 18px;
+      border: none;
+      outline: none;
+      border-radius: 999px;
+      background: #e0e5ec;
+      color: #1e293b;
+      font-size: 0.92rem;
+      box-shadow: inset 6px 6px 12px #b8c2d1, inset -6px -6px 12px #ffffff;
+    }
+    .toggle-pass { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1rem; }
+    .cap-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .cap-q {
+      background: #e0e5ec;
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #071a4b;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      box-shadow: 4px 4px 8px #b8c2d1, -4px -4px 8px #ffffff;
+    }
+    .neo-btn {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 999px;
+      background: #e0e5ec;
+      color: #0284c7;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 6px 6px 14px #b8c2d1, -6px -6px 14px #ffffff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .neo-btn:hover { transform: translateY(-1px); color: #0369a1; }
+    .neo-btn:active {
+      transform: translateY(1px);
+      box-shadow: inset 4px 4px 8px #b8c2d1, inset -4px -4px 8px #ffffff;
+    }
+    .login-alert { font-size: 0.82rem; font-weight: 700; margin-top: 10px; padding: 8px 12px; border-radius: 12px; display: none; text-align: center; }
+    .login-alert.error { display: block; background: #fee2e2; color: #b91c1c; }
+    .success-msg { display: none; flex-direction: column; align-items: center; text-align: center; animation: floatIn 0.4s ease; }
+    .check-circle {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: #e0e5ec;
+      box-shadow: 6px 6px 14px #b8c2d1, -6px -6px 14px #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: #16a34a; margin-bottom: 12px;
+    }
+    .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #071a4b; border-radius: 12px; padding: 18px; box-shadow: 0 4px 12px rgba(7,26,75,0.06); }
+    .stat-card h4 { font-size: 0.9rem; color: #475569; margin-bottom: 4px; }
+    .stat-card p { font-size: 1.8rem; font-weight: 800; color: #071a4b; }
+    .table-box { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; overflow-x: auto; box-shadow: 0 4px 14px rgba(7,26,75,0.07); }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+    th { background: #071a4b; color: #facc15; font-weight: 700; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; display: inline-block; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-done { background: #dcfce7; color: #166534; }
+    .action-btn { border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-right: 4px; }
+    .btn-done { background: #16a34a; color: #fff; }
+    .btn-del { background: #dc2626; color: #fff; }
+    @media (max-width: 700px) { .admin-stats { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-badge"><img src="images/logo.png" alt="Suraj Infotech Logo" /></div>
+        <div class="brand-text">
+          <h1>Suraj Infotech — Admin</h1>
+          <span>Protected Inquiries Dashboard</span>
+        </div>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button id="logoutBtn" class="action-btn btn-del" style="display:none;padding:8px 14px;border-radius:999px;">Logout</button>
+        <a href="index.html" class="btn-navy">← Back to Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-wrap">
+    <!-- Animated Embossed Login View -->
+    <section id="loginSection" class="neo-stage">
+      <div class="login-circle">
+        <div class="success-msg" id="adminSuccessMsg">
+          <div class="check-circle">✓</div>
+          <h2 style="color:#071a4b;margin-bottom:4px;">Welcome Back!</h2>
+          <p style="color:#475569;font-size:0.9rem;">Login Successful</p>
+        </div>
+
+        <div id="adminFormWrap" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+          <h2 class="signin-title">SIGN IN</h2>
+          <p style="font-size:0.8rem;color:#64748b;margin-bottom:16px;">Admin Dashboard</p>
+          <form id="loginForm" class="neo-form">
+            <div class="pass-wrap">
+              <input type="password" id="adminPassword" class="neo-input" placeholder="Admin Password" required />
+              <button type="button" id="togglePassBtn" class="toggle-pass" title="Show/Hide Password">👁️</button>
+            </div>
+            <input type="text" id="adminTotpCode" class="neo-input" placeholder="2FA कोड (यदि .env में चालू हो)" autocomplete="one-time-code" />
+            <div class="cap-row">
+              <span id="adminCaptchaQ" class="cap-q">...</span>
+              <input type="number" id="adminCaptchaAnswer" class="neo-input" style="padding:10px 14px;" placeholder="उत्तर *" required />
+              <button type="button" id="refreshAdminCap" class="cap-q" style="border:none;cursor:pointer;" title="New CAPTCHA">↻</button>
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="neo-btn">Login</button>
+            <div id="loginAlert" class="login-alert"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protected Dashboard View -->
+    <section id="dashboardSection" style="display:none;">
+      <div class="admin-stats">
+        <div class="stat-card"><h4>Total Inquiries</h4><p id="statTotal">0</p></div>
+        <div class="stat-card" style="border-left-color:#eab308;"><h4>Pending</h4><p id="statPending">0</p></div>
+        <div class="stat-card" style="border-left-color:#16a34a;"><h4>Completed</h4><p id="statDone">0</p></div>
+        <div class="stat-card" style="border-left-color:#0284c7;"><h4>आज / इस माह (Reports)</h4><p id="statReports" style="font-size:1.15rem;">0 / 0</p></div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;background:#fff;padding:14px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);">
+        <button type="button" id="toggleInquiriesBtn" class="action-btn" style="padding:10px 16px;background:#071a4b;color:#facc15;font-size:0.9rem;">📋 ग्राहक पूछताछ (Inquiries)</button>
+        <button type="button" id="toggleComplaintsBtn" class="action-btn" style="padding:10px 16px;background:#e2e8f0;color:#071a4b;font-size:0.9rem;">📢 ग्राहक शिकायतें (Complaints)</button>
+        <button type="button" id="toggleDocsBtn" class="action-btn" style="padding:10px 16px;background:#e2e8f0;color:#071a4b;font-size:0.9rem;">📄 ग्राहक दस्तावेज़ (Download)</button>
+        <button type="button" id="toggleReceiptUploadBtn" class="action-btn" style="padding:10px 16px;background:#e2e8f0;color:#071a4b;font-size:0.9rem;">📤 ग्राहक को रसीद / Slip भेजें</button>
+        <button type="button" id="toggleShopProductsBtn" class="action-btn" style="padding:10px 16px;background:#e2e8f0;color:#071a4b;font-size:0.9rem;">🛍️ प्रोडक्ट फोटो अपलोड / बदलें</button>
+        <button type="button" id="toggleNoticesBtn" class="action-btn" style="padding:10px 16px;background:#e2e8f0;color:#071a4b;font-size:0.9rem;">📢 Notice Board अपलोड</button>
+        <button type="button" id="toggleRateListBtn" class="action-btn" style="padding:10px 16px;background:#e2e8f0;color:#071a4b;font-size:0.9rem;">💰 रेट लिस्ट एडिट (Rate List)</button>
+        <button type="button" id="toggleCustomersBtn" class="action-btn" style="padding:10px 16px;background:#e2e8f0;color:#071a4b;font-size:0.9rem;">👥 ग्राहक खोज (Customers)</button>
+        <button type="button" id="refreshAuditBtn" class="action-btn" style="padding:10px 16px;background:#e2e8f0;color:#071a4b;font-size:0.9rem;">📜 Audit Log देखें</button>
+      </div>
+
+      <div id="adminInquiriesSection" class="table-box" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Customer Name</th>
+              <th>Mobile Number</th>
+              <th>Service / Product</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inquiryTableBody">
+            <tr><td colspan="7" style="text-align:center;">Loading inquiries...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Admin Security & Customer Support Tools -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:26px;">
+        <div style="background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);border-top:4px solid #0284c7;">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:8px;">🔑 ग्राहक का अस्थायी पासवर्ड रीसेट</h3>
+          <p style="font-size:0.82rem;color:#475569;margin-bottom:10px;">ग्राहक की पहचान जाँचकर नया अस्थायी पासवर्ड बनाएँ:</p>
+          <form id="resetCustPassForm" style="display:flex;flex-direction:column;gap:8px;">
+            <input type="tel" id="resetCustPhone" placeholder="10-अंकों का मोबाइल नंबर *" required style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+            <button type="submit" class="action-btn btn-done" style="padding:10px;">Temporary Password बनाएँ</button>
+          </form>
+          <div id="resetCustOut" style="font-size:0.85rem;margin-top:8px;font-weight:700;"></div>
+        </div>
+
+        <div style="background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);border-top:4px solid #eab308;">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:8px;">🛡️ Admin पासवर्ड बदलें</h3>
+          <form id="changeAdmPassForm" style="display:flex;flex-direction:column;gap:8px;">
+            <input type="password" id="curAdmPass" placeholder="वर्तमान Admin Password *" required style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+            <input type="password" id="newAdmPass" placeholder="नया मजबूत Password (8+ अक्षर) *" required style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+            <button type="submit" class="action-btn btn-pending" style="padding:10px;background:#071a4b;color:#facc15;">Password अपडेट करें</button>
+          </form>
+          <div id="changeAdmOut" style="font-size:0.85rem;margin-top:8px;font-weight:700;"></div>
+        </div>
+
+        <div style="background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);border-top:4px solid #16a34a;">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:8px;">💾 पूरा Data Backup व Audit Log</h3>
+          <p style="font-size:0.82rem;color:#475569;margin-bottom:10px;">ग्राहक, Inquiry और Audit Log का पूरा बैकअप अपने कंप्यूटर में डाउनलोड करें:</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="downloadFullBackupBtn" class="action-btn btn-done" style="padding:10px 14px;">⬇️ Full Backup</button>
+            <button type="button" id="downloadEncBackupBtn" class="action-btn" style="padding:10px 14px;background:#071a4b;color:#facc15;">🔐 Encrypted Backup</button>
+            <input type="file" id="restoreEncInput" accept=".json" style="display:none;" />
+            <button type="button" id="restoreEncBtn" class="action-btn" style="padding:10px 14px;background:#b91c1c;color:#fff;">♻️ Restore Backup</button>
+            <button type="button" id="setup2faBtn" class="action-btn" style="padding:10px 14px;background:#0284c7;color:#fff;">🛡️ 2FA Setup</button>
+            <button type="button" id="rotateVaultKeyBtn" class="action-btn" style="padding:10px 14px;background:#7c3aed;color:#fff;">🔑 Vault Key Rotate</button>
+          </div>
+          <div id="backupStatusOut" style="font-size:0.82rem;margin-top:8px;font-weight:700;"></div>
+        </div>
+      </div>
+
+
+      <div id="adminComplaintsSection" style="display:none;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);margin-top:20px;overflow-x:auto;">
+        <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:10px;">📢 ग्राहक शिकायत प्रबंधन (Complaints)</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+          <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:8px;">ग्राहक / फोन</th><th style="padding:8px;">विषय</th><th style="padding:8px;">विवरण</th><th style="padding:8px;">स्थिति</th><th style="padding:8px;">कार्रवाई</th></tr></thead>
+          <tbody id="complaintsTableBody"><tr><td colspan="5" style="padding:10px;text-align:center;">Loading...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div id="adminDocsSection" style="display:none;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);margin-top:20px;overflow-x:auto;">
+        <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:10px;">📄 ग्राहक द्वारा अपलोड किए गए दस्तावेज़ (Encrypted)</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+          <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:8px;">तारीख</th><th style="padding:8px;">ग्राहक फोन</th><th style="padding:8px;">दस्तावेज़ का नाम</th><th style="padding:8px;">साइज</th><th style="padding:8px;">डाउनलोड / Slip भेजें</th></tr></thead>
+          <tbody id="adminDocsTableBody"><tr><td colspan="5" style="padding:10px;text-align:center;">Loading...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div id="adminReceiptUploadCard" style="display:none;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);margin-top:20px;border-top:4px solid #0284c7;">
+        <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:8px;">📤 ग्राहक को काम पूरा होने पर रसीद / स्लिप भेजें (Customer Receipt Upload)</h3>
+        <p style="font-size:0.82rem;color:#475569;margin-bottom:10px;">ऊपर किसी ग्राहक की लाइन में <strong>📤 Slip भेजें</strong> दबाएँ या नीचे ग्राहक का मोबाइल नंबर डालकर PDF/JPG/PNG रसीद भेजें (AES-256 एन्क्रिप्टेड, अधिकतम 2 MB):</p>
+        <form id="adminReceiptForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:center;">
+          <input type="tel" id="receiptPhone" placeholder="ग्राहक का 10-अंक मोबाइल *" required style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+          <input type="text" id="receiptTitle" placeholder="रसीद / काम का नाम (जैसे PAN Slip, RTPS)" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+          <input type="file" id="receiptFile" accept=".pdf,.jpg,.jpeg,.png" required style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;" />
+          <button type="submit" class="action-btn btn-done" style="padding:10px 14px;">📤 रसीद ग्राहक को भेजें</button>
+        </form>
+        <div id="receiptUploadMsg" style="font-size:0.85rem;margin-top:8px;font-weight:700;"></div>
+
+        <div style="margin-top:16px;overflow-x:auto;">
+          <h4 style="color:#071a4b;font-size:0.95rem;margin-bottom:8px;">🧾 भेजी गई रसीदें / Slips</h4>
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+            <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:8px;">तारीख</th><th style="padding:8px;">ग्राहक फोन</th><th style="padding:8px;">रसीद / फ़ाइल</th><th style="padding:8px;">साइज</th><th style="padding:8px;">कार्रवाई</th></tr></thead>
+            <tbody id="adminReceiptsTableBody"><tr><td colspan="5" style="padding:10px;text-align:center;">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminShopProductsSection" style="display:none;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);margin-top:20px;border-top:4px solid #16a34a;">
+        <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:8px;">🛍️ दुकान के वास्तविक प्रोडक्ट / शादी कार्ड फोटो अपलोड व बदलें</h3>
+        <p style="font-size:0.82rem;color:#475569;margin-bottom:12px;">यहाँ से Mobile Accessories अपलोड करने पर वह सीधे <strong>Mobile Accessories पेज</strong> पर और Wedding Card अपलोड करने पर सीधे <strong>Wedding Card पेज</strong> पर <strong>Inquiry</strong> बटन के साथ जुड़ जाएगा। आप किसी पुराने डिजिटल कार्ड (#1 से #24) की फोटो भी बदल सकते हैं।</p>
+        <form id="adminShopProductForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:center;">
+          <select id="shopProdCat" required style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;">
+            <option value="accCatalogGrid">📱 Mobile Accessories</option>
+            <option value="weddingCatalogGrid">💌 Wedding Card Printing</option>
+          </select>
+          <select id="shopProdSlot" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;">
+            <option value="">➕ नया प्रोडक्ट जोड़ें (Add New)</option>
+          </select>
+          <input type="text" id="shopProdName" placeholder="प्रोडक्ट / कार्ड का नाम *" required style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+          <input type="file" id="shopProdFile" accept=".jpg,.jpeg,.png,.webp" required style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;" />
+          <button type="submit" class="action-btn btn-done" style="padding:10px 14px;">📤 वेबसाइट पर अपलोड करें</button>
+        </form>
+        <div id="shopProdMsg" style="font-size:0.85rem;margin-top:8px;font-weight:700;"></div>
+        <div style="margin-top:16px;overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+            <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:8px;">फोटो</th><th style="padding:8px;">श्रेणी</th><th style="padding:8px;">स्लॉट</th><th style="padding:8px;">नाम</th><th style="padding:8px;">कार्रवाई</th></tr></thead>
+            <tbody id="adminShopProductsBody"><tr><td colspan="5" style="padding:10px;text-align:center;">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminNoticesSection" style="display:none;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);margin-top:20px;border-top:4px solid #0284c7;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin:0;">📢 Suraj Infotech Notice Board (टेक्स्ट व इमेज अपलोड)</h3>
+          <a href="notice-board.html" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;font-weight:700;color:#0284c7;text-decoration:none;">🔗 लाइव Notice Board देखें →</a>
+        </div>
+        <p style="font-size:0.82rem;color:#475569;margin-bottom:12px;">यहाँ से अभी भरे जा रहे ऑनलाइन फॉर्म का नाम, अंतिम तिथि, आवश्यक दस्तावेज़ (टेक्स्ट) और वैकल्पिक पोस्टर इमेज (JPG/PNG/WEBP, अधिकतम 2 MB) सीधे Notice Board पेज पर प्रकाशित करें।</p>
+        <form id="adminNoticeForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;align-items:start;">
+          <input type="text" id="noticeTitle" placeholder="फॉर्म / नोटिस का नाम *" maxlength="150" required style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+          <input type="text" id="noticeLastDate" placeholder="अंतिम तिथि (वैकल्पिक, जैसे 30-12-2026)" maxlength="60" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;" />
+          <textarea id="noticeDocs" rows="2" placeholder="आवश्यक दस्तावेज़ (जैसे Aadhaar, PAN, फोटो, आय/जाति/निवास)" maxlength="600" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;"></textarea>
+          <textarea id="noticeDesc" rows="2" placeholder="अतिरिक्त विवरण (वैकल्पिक)" maxlength="1000" style="padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;"></textarea>
+          <input type="file" id="noticeFile" accept=".jpg,.jpeg,.png,.webp" style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;" />
+          <button type="submit" class="action-btn btn-done" style="padding:10px 14px;">📤 Notice Board पर अपलोड करें</button>
+        </form>
+        <div id="noticeMsg" style="font-size:0.85rem;margin-top:8px;font-weight:700;"></div>
+        <div style="margin-top:16px;overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+            <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:8px;">इमेज</th><th style="padding:8px;">शीर्षक</th><th style="padding:8px;">अंतिम तिथि</th><th style="padding:8px;">आवश्यक दस्तावेज़</th><th style="padding:8px;">कार्रवाई</th></tr></thead>
+            <tbody id="adminNoticesBody"><tr><td colspan="5" style="padding:10px;text-align:center;">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <div id="adminRateListSection" style="display:none;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin:0;">💰 रेट लिस्ट एडिट करें (Rate List Editor — समय अनुसार रेट बढ़ाएँ/घटाएँ)</h3>
+          <a href="rates-documents.html" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;font-weight:700;color:#0284c7;text-decoration:none;">🔗 लाइव रेट पेज देखें →</a>
+        </div>
+
+        <form id="addRateForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:center;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:14px;">
+          <select id="newRateCategorySelect" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;"></select>
+          <input type="text" id="newRateServiceName" placeholder="नई सेवा का नाम (जैसे PAN Update)" maxlength="150" required style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;" />
+          <input type="text" id="newRatePriceText" placeholder="नया रेट (जैसे ₹50–80)" maxlength="60" required style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;" />
+          <button type="submit" class="action-btn btn-done" style="padding:10px 14px;">➕ नया रेट जोड़ें</button>
+        </form>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <select id="adminRateCategoryFilter" style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;font-weight:600;">
+            <option value="all">सभी 10 श्रेणियाँ</option>
+          </select>
+          <input type="search" id="adminRateSearchInput" placeholder="🔍 सेवा या रेट खोजें..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;min-width:240px;flex:1;" />
+        </div>
+
+        <div id="adminRateMsg" style="font-size:0.86rem;font-weight:700;margin-bottom:10px;"></div>
+
+        <div style="overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid #e2e8f0;border-radius:10px;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.86rem;">
+            <thead>
+              <tr style="background:#f1f5f9;text-align:left;position:sticky;top:0;">
+                <th style="padding:10px;">श्रेणी</th>
+                <th style="padding:10px;">सेवा का नाम</th>
+                <th style="padding:10px;">दुकान शुल्क (Rate)</th>
+                <th style="padding:10px;text-align:right;">कार्रवाई (Edit / Delete)</th>
+              </tr>
+            </thead>
+            <tbody id="adminRateTableBody"><tr><td colspan="4" style="padding:12px;text-align:center;">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminCustomersSection" style="display:none;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);margin-top:20px;overflow-x:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin:0;">👥 पंजीकृत ग्राहक खोज (Customer Search)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="adminCustSearchInput" placeholder="नाम या 10-अंक मोबाइल खोजें..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;min-width:220px;" />
+            <button type="button" id="adminCustSearchBtn" class="action-btn btn-done" style="padding:8px 14px;">🔍 खोजें</button>
+          </div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+          <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:8px;">नाम</th><th style="padding:8px;">मोबाइल</th><th style="padding:8px;">Inquiries</th><th style="padding:8px;">दस्तावेज़</th><th style="padding:8px;">रजिस्ट्रेशन</th></tr></thead>
+          <tbody id="adminCustomersTableBody"><tr><td colspan="5" style="padding:10px;text-align:center;">Loading...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div id="auditLogCard" style="display:none;background:#fff;padding:18px;border-radius:14px;box-shadow:0 4px 14px rgba(7,26,75,0.08);margin-top:20px;overflow-x:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin:0;">📜 सुरक्षा Audit Log (ताज़ा गतिविधियाँ)</h3>
+          <button type="button" id="clearAuditLogsBtn" class="action-btn btn-del" style="padding:7px 12px;">🗑️ Audit Log साफ़ करें</button>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+          <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:8px;">समय</th><th style="padding:8px;">गतिविधि</th><th style="padding:8px;">कर्ता / मोबाइल</th><th style="padding:8px;">IP</th></tr></thead>
+          <tbody id="auditLogBody"><tr><td colspan="4" style="padding:10px;text-align:center;">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin-portal.js?v=15"></script>
+</body>
+</html>

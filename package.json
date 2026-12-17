@@ -1,0 +1,25 @@
+{
+  "name": "suraj-infotech-backend",
+  "version": "2.2.0",
+  "description": "Secure Production Backend API and Static Server for Suraj Infotech",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "lint:syntax": "node --check server.js && node --check db.js && node --check auth-crypto.js && node --check repo.js && node --check scripts/migrate-json-to-pg.js && node --check tests/test-pg-repo.js && node --check tests/test-auth-security.js && node --check tests/test-vault-security.js && node --check tests/test-doc-lifecycle.js && node --check public/js/script.js && node --check public/js/customer.js && node --check public/js/admin-portal.js && node --check public/js/notice-board.js",
+    "test": "node tests/run-all-tests.js && node tests/test-pg-repo.js && node tests/test-auth-security.js && node tests/test-vault-security.js && node tests/test-doc-lifecycle.js",
+    "test:pg": "node tests/test-pg-repo.js",
+    "benchmark": "node tests/load-benchmark.js",
+    "migrate": "node scripts/migrate-json-to-pg.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  },
+  "optionalDependencies": {
+    "argon2": "^0.41.1",
+    "pg": "^8.13.0"
+  }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account &amp; Customer Portal — Suraj Infotech</title>
+  <link rel="stylesheet" href="css/style.css?v=7" />
+  <style>
+    body { background: #040916; }
+    .cust-wrap {
+      padding: 40px 0 68px;
+      min-height: calc(100vh - 80px);
+      background-color: #040916;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(219, 234, 254, 0.22) 0%, rgba(148, 163, 184, 0.08) 26%, rgba(4, 9, 22, 0) 56%),
+        radial-gradient(1.6px 1.6px at 12% 18%, rgba(255, 255, 255, 0.92), transparent 60%),
+        radial-gradient(1.3px 1.3px at 24% 68%, rgba(226, 232, 240, 0.8), transparent 60%),
+        radial-gradient(2px 2px at 19% 42%, rgba(255, 255, 255, 0.95), transparent 60%),
+        radial-gradient(1.2px 1.2px at 8% 82%, rgba(203, 213, 225, 0.72), transparent 60%),
+        radial-gradient(1.8px 1.8px at 84% 22%, rgba(255, 255, 255, 0.95), transparent 60%),
+        radial-gradient(1.4px 1.4px at 91% 56%, rgba(226, 232, 240, 0.85), transparent 60%),
+        radial-gradient(1.6px 1.6px at 78% 78%, rgba(255, 255, 255, 0.88), transparent 60%),
+        radial-gradient(1.2px 1.2px at 66% 14%, rgba(203, 213, 225, 0.78), transparent 60%),
+        radial-gradient(1.5px 1.5px at 34% 12%, rgba(255, 255, 255, 0.86), transparent 60%),
+        radial-gradient(1.3px 1.3px at 73% 88%, rgba(226, 232, 240, 0.75), transparent 60%),
+        radial-gradient(1.5px 1.5px at 42% 90%, rgba(255, 255, 255, 0.82), transparent 60%),
+        radial-gradient(1.2px 1.2px at 95% 11%, rgba(226, 232, 240, 0.85), transparent 60%),
+        linear-gradient(180deg, #02050f 0%, #071229 52%, #0c1d3d 100%);
+    }
+    .neo-stage { display: flex; justify-content: center; align-items: center; padding: 18px 0; }
+    .login-circle {
+      width: min(430px, 94vw);
+      min-height: min(430px, 94vw);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #ffffff 0%, #f1f5f9 48%, #dde5ef 82%, #cbd5e1 100%);
+      box-shadow:
+        0 0 42px 8px rgba(241, 245, 249, 0.42),
+        0 0 110px 26px rgba(147, 197, 253, 0.22),
+        inset -16px -18px 34px rgba(100, 116, 139, 0.24),
+        inset 12px 14px 26px rgba(255, 255, 255, 0.92);
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      transition: border-radius 0.4s ease, transform 0.35s ease, box-shadow 0.35s ease;
+      animation: floatIn 0.6s ease-out;
+    }
+    .login-circle.register-mode { border-radius: 36px; min-height: auto; padding: 32px 28px; }
+    @keyframes floatIn { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .signin-title { font-size: 1.45rem; font-weight: 800; letter-spacing: 2px; color: #1e293b; margin-bottom: 14px; text-transform: uppercase; text-align: center; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: #e0e5ec; padding: 5px; border-radius: 999px; box-shadow: inset 4px 4px 8px #b8c2d1, inset -4px -4px 8px #ffffff; }
+    .tab-btn { padding: 7px 16px; border-radius: 999px; border: none; background: transparent; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: #475569; transition: all 0.25s ease; }
+    .tab-btn.active { background: #e0e5ec; color: #0284c7; box-shadow: 4px 4px 8px #b8c2d1, -4px -4px 8px #ffffff; }
+    .neo-form { width: 100%; max-width: 290px; }
+    .neo-input { width: 100%; padding: 12px 18px; border: none; outline: none; border-radius: 999px; background: #e0e5ec; color: #1e293b; font-size: 0.92rem; margin-bottom: 13px; box-shadow: inset 6px 6px 12px #b8c2d1, inset -6px -6px 12px #ffffff; }
+    .neo-btn { width: 100%; padding: 12px 20px; border: none; border-radius: 999px; background: #e0e5ec; color: #0284c7; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 6px 6px 14px #b8c2d1, -6px -6px 14px #ffffff; }
+    .neo-btn:hover { transform: translateY(-1px); color: #0369a1; }
+    .cap-row { display: flex; gap: 8px; align-items: center; margin-bottom: 13px; }
+    .cap-q { background: #e0e5ec; padding: 10px 14px; border-radius: 999px; font-weight: 800; color: #071a4b; font-size: 0.88rem; white-space: nowrap; box-shadow: 4px 4px 8px #b8c2d1, -4px -4px 8px #ffffff; }
+    .alert { font-size: 0.82rem; font-weight: 700; margin-top: 10px; padding: 8px 12px; border-radius: 12px; display: none; text-align: center; }
+    .alert.error, .alert.err { display: block; background: #fee2e2; color: #b91c1c; }
+    .alert.ok { display: block; background: #dcfce7; color: #166534; }
+    .success-msg { display: none; flex-direction: column; align-items: center; text-align: center; animation: floatIn 0.4s ease; }
+    .check-circle { width: 68px; height: 68px; border-radius: 50%; background: #e0e5ec; box-shadow: 6px 6px 14px #b8c2d1, -6px -6px 14px #ffffff; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #16a34a; margin-bottom: 12px; }
+    .pass-wrap { position: relative; width: 100%; }
+    .pass-wrap .neo-input { padding-right: 38px; }
+    .eye-toggle-btn { position: absolute; right: 12px; top: 42%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1rem; color: #475569; }
+  </style>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-badge"><img src="images/logo.png" alt="Suraj Infotech Logo" /></div>
+        <div class="brand-text">
+          <h1>Suraj Infotech</h1>
+          <span>My Account &amp; Customer Portal</span>
+        </div>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button id="custLogoutBtn" class="btn-navy" style="display:none;background:#dc2626;">Logout</button>
+        <a href="index.html" class="btn-navy">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container cust-wrap">
+    <section id="custAuthSection" class="neo-stage">
+      <div class="login-circle" id="loginCircle">
+        <div class="success-msg" id="custSuccessMsg">
+          <div class="check-circle">✓</div>
+          <h2 style="color:#071a4b;margin-bottom:4px;">Welcome Back!</h2>
+          <p style="color:#475569;font-size:0.9rem;">Login Successful</p>
+        </div>
+
+        <div id="custFormWrap" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+          <h2 class="signin-title">SIGN IN</h2>
+          <div class="tabs">
+            <button type="button" class="tab-btn active" id="tabLogin">Customer Login</button>
+            <button type="button" class="tab-btn" id="tabRegister">New Account</button>
+          </div>
+
+          <form id="custLoginForm" class="neo-form">
+            <input type="tel" id="loginPhone" class="neo-input" placeholder="10-अंकों का मोबाइल नंबर *" required />
+            <div class="pass-wrap"><input type="password" id="loginPass" class="neo-input" placeholder="Password *" required /><button type="button" class="eye-toggle-btn" data-toggle-pass="loginPass" aria-label="Show Password">👁️</button></div>
+            <div class="cap-row">
+              <span id="custCaptchaQ" class="cap-q">...</span>
+              <input type="number" id="custCaptchaAnswer" class="neo-input" style="margin-bottom:0;" placeholder="उत्तर *" required />
+            </div>
+            <button type="submit" id="custLoginBtn" class="neo-btn">Login</button>
+            <div style="text-align:center;margin-top:10px;font-size:0.8rem;">
+              <button type="button" id="forgotPassLink" style="background:none;border:none;color:#0284c7;font-weight:700;cursor:pointer;text-decoration:underline;">Forgot Password?</button>
+            </div>
+          </form>
+
+          <div id="custForgotBox" class="neo-form" style="display:none;text-align:center;">
+            <p style="font-size:0.8rem;color:#334155;margin-bottom:10px;">रजिस्टर्ड मोबाइल पर 6-अंकों का OTP मँगाएँ या WhatsApp सहायता लें:</p>
+            <input type="tel" id="forgotPhone" class="neo-input" placeholder="रजिस्टर्ड 10-अंक मोबाइल *" />
+            <div class="cap-row">
+              <span id="forgotCaptchaQ" class="cap-q">...</span>
+              <input type="number" id="forgotCaptchaAns" class="neo-input" style="margin-bottom:0;" placeholder="उत्तर *" />
+            </div>
+            <button type="button" id="sendOtpBtn" class="neo-btn" style="margin-bottom:8px;">📲 OTP भेजें</button>
+            <div id="otpVerifyBox" style="display:none;margin-top:8px;">
+              <div id="custOtpTimerText" style="font-size:0.78rem;font-weight:800;color:#b45309;margin-bottom:6px;"></div>
+              <input type="text" id="otpCodeInput" class="neo-input" placeholder="6-अंकों का OTP *" />
+              <div class="pass-wrap"><input type="password" id="otpNewPass" class="neo-input" placeholder="नया Password (8+ अक्षर) *" /><button type="button" class="eye-toggle-btn" data-toggle-pass="otpNewPass" aria-label="Show Password">👁️</button></div>
+              <button type="button" id="resetPassOtpBtn" class="neo-btn" style="color:#0284c7;margin-bottom:8px;">✓ नया पासवर्ड सेव करें</button>
+            </div>
+            <button type="button" id="forgotWaBtn" class="neo-btn" style="color:#16a34a;margin-bottom:8px;">💬 WhatsApp सहायता</button>
+            <button type="button" id="backToLoginBtn" style="background:none;border:none;color:#071a4b;font-weight:700;cursor:pointer;font-size:0.84rem;">← Back to Login</button>
+          </div>
+
+          <form id="custRegisterForm" class="neo-form" style="display:none;">
+            <input type="text" id="regName" class="neo-input" placeholder="आपका पूरा नाम *" required />
+            <input type="tel" id="regPhone" class="neo-input" placeholder="10-अंकों का मोबाइल नंबर *" required />
+            <div class="pass-wrap"><input type="password" id="regPass" class="neo-input" placeholder="Password बनाएँ (8+ अक्षर, अक्षर व नंबर) *" required /><button type="button" class="eye-toggle-btn" data-toggle-pass="regPass" aria-label="Show Password">👁️</button></div>
+            <div class="cap-row">
+              <span id="regCaptchaQ" class="cap-q">...</span>
+              <input type="number" id="regCaptchaAnswer" class="neo-input" style="margin-bottom:0;" placeholder="उत्तर *" required />
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.78rem;color:#334155;margin-bottom:12px;cursor:pointer;">
+              <input type="checkbox" id="regConsent" required style="margin-top:3px;flex-shrink:0;" />
+              <span>मैंने <a href="policies.html#privacy" target="_blank" rel="noopener noreferrer" style="color:#0284c7;text-decoration:underline;font-weight:700;">प्राइवेसी पॉलिसी</a> पढ़ ली है और सहमति देता/देती हूँ।</span>
+            </label>
+            <button type="submit" class="neo-btn">Create Account</button>
+          </form>
+
+          <div id="custAlert" class="alert"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="custDashSection" style="display:none;flex-direction:column;align-items:center;padding:24px 0 40px;width:100%;">
+      <div class="neo-stage" style="min-height:auto;padding:12px 0 24px;">
+        <div class="login-circle" style="text-align:center;">
+          <div class="check-circle">✓</div>
+          <h2 style="color:#071a4b;margin-bottom:8px;">Login Successful</h2>
+          <p id="dashProfileLine" style="color:#475569;font-size:0.9rem;margin-bottom:16px;">आप Suraj Infotech में सफलतापूर्वक लॉगिन हो चुके हैं।</p>
+          <a href="index.html" class="neo-btn" style="display:inline-block;max-width:220px;text-decoration:none;">🏠 Home पर जाएँ →</a>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:12px;width:100%;max-width:1060px;">
+        <div style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(7,26,75,0.08);">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:10px;">📨 पूछताछ फॉर्म (Enquiry Form)</h3>
+          <form id="custQuickEnqForm">
+            <input type="text" id="custEnqService" class="neo-input" placeholder="सेवा या प्रोडक्ट का नाम (जैसे PAN, चार्जर, शादी कार्ड) *" required />
+            <input type="number" id="custEnqQty" class="neo-input" min="1" max="10000" value="1" placeholder="मात्रा (Quantity)" />
+            <input type="text" id="custEnqPrice" class="neo-input" placeholder="बजट / कीमत पूछें (वैकल्पिक)" />
+            <input type="text" id="custEnqMsg" class="neo-input" placeholder="विवरण लिखें *" required />
+            <button type="submit" class="neo-btn">Enquiry भेजें</button>
+          </form>
+          <div id="custQuickEnqMsg" class="alert"></div>
+          <div id="custInqList" style="margin-top:10px;font-size:0.84rem;">Loading...</div>
+        </div>
+
+        <div style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(7,26,75,0.08);">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:10px;">🔑 पासवर्ड बदलें</h3>
+          <form id="custChangePassForm">
+            <div class="pass-wrap"><input type="password" id="curCustPass" class="neo-input" placeholder="वर्तमान Password *" required /><button type="button" class="eye-toggle-btn" data-toggle-pass="curCustPass" aria-label="Show Password">👁️</button></div>
+            <div class="pass-wrap"><input type="password" id="newCustPass" class="neo-input" placeholder="नया Password (8+ अक्षर) *" required /><button type="button" class="eye-toggle-btn" data-toggle-pass="newCustPass" aria-label="Show Password">👁️</button></div>
+            <button type="submit" class="neo-btn">Password अपडेट करें</button>
+          </form>
+          <div id="custChgPassMsg" class="alert"></div>
+        </div>
+
+        <div style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(7,26,75,0.08);">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:10px;">📢 शिकायत / सहायता टिकट</h3>
+          <form id="custComplaintForm">
+            <input type="text" id="cmpSubject" class="neo-input" placeholder="विषय (जैसे सेवा, कार्ड प्रिंट) *" required />
+            <input type="text" id="cmpDesc" class="neo-input" placeholder="विवरण लिखें *" required />
+            <button type="submit" class="neo-btn">शिकायत दर्ज करें</button>
+          </form>
+          <div id="custCmpMsg" class="alert"></div>
+          <div id="custCmpList" style="margin-top:10px;font-size:0.84rem;"></div>
+        </div>
+
+        <div style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(7,26,75,0.08);">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:10px;">📁 सुरक्षित दस्तावेज़ (Encrypted)</h3>
+          <p style="font-size:0.8rem;color:#475569;margin-bottom:8px;">केवल PDF, JPG, PNG (अधिकतम 2 MB) — AES-256 एन्क्रिप्टेड:</p>
+          <form id="custDocForm">
+            <input type="file" id="custDocFile" accept=".pdf,.jpg,.jpeg,.png" required style="margin-bottom:10px;width:100%;" />
+            <button type="submit" class="neo-btn">सुरक्षित अपलोड करें</button>
+          </form>
+          <div id="custDocMsg" class="alert"></div>
+          <div id="custDocList" style="margin-top:10px;font-size:0.84rem;"></div>
+        </div>
+
+        <div style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(7,26,75,0.08);border-top:4px solid #16a34a;">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:10px;">🧾 ग्राहक रसीद डाउनलोड (Customer Receipt Download)</h3>
+          <p style="font-size:0.8rem;color:#475569;margin-bottom:10px;">आपका काम पूरा होने के बाद दुकान (Admin) द्वारा भेजी गई रसीद / स्लिप यहाँ से डाउनलोड करें:</p>
+          <div style="background:#fef3c7;border:1px solid #f59e0b;border-left:4px solid #d97706;color:#92400e;padding:9px 11px;border-radius:8px;font-size:0.79rem;line-height:1.45;margin-bottom:10px;">
+            <strong>⚠️ महत्वपूर्ण सूचना:</strong> आपकी रसीद / स्लिप अपलोड होने के <strong>1 महीने (30 दिन)</strong> बाद, <strong>डाउनलोड करने के बाद भी</strong> सर्वर से अपने-आप (Auto-Delete) हट जाएगी। कृपया रसीद को समय पर डाउनलोड करके अपने फोन या कंप्यूटर में सेव / प्रिंट अवश्य कर लें।
+          </div>
+          <div id="custReceiptMsg" class="alert" style="margin-bottom:8px;"></div>
+          <div id="custReceiptList" style="font-size:0.84rem;">Loading...</div>
+        </div>
+
+        <div style="background:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(7,26,75,0.08);">
+          <h3 style="color:#071a4b;font-size:1.05rem;margin-bottom:10px;">🛡️ मेरा डेटा व गोपनीयता (DPDP अधिकार)</h3>
+          <p style="font-size:0.8rem;color:#475569;margin-bottom:10px;">अपना सेव किया हुआ डेटा डाउनलोड करें या सहमति वापस लेकर खाता हटाएँ:</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" id="exportMyDataBtn" class="neo-btn" style="color:#0284c7;">⬇️ मेरा पूरा डेटा डाउनलोड करें</button>
+            <button type="button" id="deleteMyAccountBtn" class="neo-btn" style="color:#dc2626;">🗑️ मेरा खाता व डेटा डिलीट करें</button>
+          </div>
+          <div id="dpdpMsg" class="alert"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/customer.js?v=19"></script>
+</body>
+</html>
